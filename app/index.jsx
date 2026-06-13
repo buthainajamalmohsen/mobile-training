@@ -10,8 +10,8 @@ export default function Home() {
     <ThemedView style={styles.container}>
       <ThemedLogo />
       <Spacer />
-      <ThemedText title style={styles.title}>Your Reading List</ThemedText>
-      <ThemedText style={styles.subtitle}>Track the books you love</ThemedText>
+      <ThemedText title style={styles.title}>Pick Your Favorite Movie</ThemedText>
+      <ThemedText style={styles.subtitle}>Build your personal movie watchlist</ThemedText>
       <Spacer height={60} />
       <Link href="/login" style={styles.link}>
         <ThemedText>Login</ThemedText>

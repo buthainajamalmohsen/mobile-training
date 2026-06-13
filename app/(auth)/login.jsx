@@ -13,7 +13,7 @@ export default function Login() {
   return (
     <ThemedView style={styles.container}>
       <Spacer />
-      <ThemedText title style={styles.title}>Login to Your Account</ThemedText>
+      <ThemedText title style={styles.title}>Login to MoviePicker</ThemedText>
       <Spacer height={80} />
       <ThemedButton onPress={handleSubmit} style={styles.btn}>
         <Text style={{ color: '#f2f2f2', fontSize: 16 }}>Login</Text>

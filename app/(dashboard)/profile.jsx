@@ -7,8 +7,10 @@ export default function Profile() {
   return (
     <ThemedView style={styles.container}>
       <Spacer />
-      <ThemedText title style={styles.title}>Your Profile</ThemedText>
+      <ThemedText title style={styles.title}>Movie Fan Profile</ThemedText>
       <ThemedText>your.email@example.com</ThemedText>
+      <Spacer height={12} />
+      <ThemedText>Share your favorite genre and movie picks.</ThemedText>
     </ThemedView>
   )
 }

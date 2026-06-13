@@ -13,7 +13,7 @@ export default function Register() {
   return (
     <ThemedView style={styles.container}>
       <Spacer />
-      <ThemedText title style={styles.title}>Create an Account</ThemedText>
+      <ThemedText title style={styles.title}>Create Your Movie Account</ThemedText>
       <Spacer height={80} />
       <ThemedButton onPress={handleSubmit} style={styles.btn}>
         <Text style={{ color: '#f2f2f2', fontSize: 16 }}>Register</Text>

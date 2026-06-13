@@ -7,7 +7,7 @@ const ThemedLogo = () => {
   const theme = Colors[colorScheme] ?? Colors.light
   return (
     <Text style={{ fontSize: 32, fontWeight: 'bold', color: Colors.primary }}>
-      📚 Shelfie
+      🎬 MoviePicker
     </Text>
   )
 }
