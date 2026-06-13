@@ -1,17 +1,17 @@
 import { Stack } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
-import { useColorScheme } from 'react-native'
 import { Colors } from '../constants/Colors'
 import { MoviesProvider } from '../context/MoviesContext'
+// Initialize Firebase (web) — keeps Firebase ready for use in services
+import '../services/firebase'
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme()
-  const theme = Colors[colorScheme] ?? Colors.light
+  const theme = Colors.dark
 
   return (
     <MoviesProvider>
       <>
-        <StatusBar style="auto" />
+        <StatusBar style="light" />
         <Stack
           screenOptions={{
             headerStyle: { backgroundColor: theme.navBackground },

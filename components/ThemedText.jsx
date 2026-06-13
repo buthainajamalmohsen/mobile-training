@@ -1,9 +1,8 @@
-import { Text, useColorScheme } from 'react-native'
+import { Text } from 'react-native'
 import { Colors } from '../constants/Colors'
 
 const ThemedText = ({ style, title = false, ...props }) => {
-  const colorScheme = useColorScheme()
-  const theme = Colors[colorScheme] ?? Colors.light
+  const theme = Colors.dark
   const textColor = title ? theme.title : theme.text
   return (
     <Text style={[{ color: textColor }, style]} {...props} />

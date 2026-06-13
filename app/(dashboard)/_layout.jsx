@@ -1,11 +1,9 @@
 import { Tabs } from 'expo-router'
-import { useColorScheme } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
 import { Colors } from '../../constants/Colors'
 
 export default function DashboardLayout() {
-  const colorScheme = useColorScheme()
-  const theme = Colors[colorScheme] ?? Colors.light
+  const theme = Colors.dark
 
   return (
     <Tabs
