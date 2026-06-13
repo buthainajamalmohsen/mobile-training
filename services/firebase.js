@@ -1,8 +1,9 @@
 // Firebase initialization for MoviePicker
-import { initializeApp } from 'firebase/app'
+import { initializeApp, getApps, getApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
 import { getStorage } from 'firebase/storage'
+import { getAnalytics } from 'firebase/analytics'
 
 const firebaseConfig = {
   apiKey: "AIzaSyD5evQSbwQ5_ZsJMbvW5wRCPCIVvIY96aY",
@@ -14,29 +15,35 @@ const firebaseConfig = {
   measurementId: "G-Y7LB3MD7T4"
 }
 
-// Initialize Firebase app
+// Initialize Firebase app (idempotent)
 let app
-try {
+if (!getApps().length) {
   app = initializeApp(firebaseConfig)
-  // On web, you may enable analytics if desired. Skip on native.
-} catch (e) {
-  // app already initialized or error
-  // console.warn('Firebase init error', e)
+} else {
+  app = getApp()
 }
 
-// Initialize services (guarded for non-web environments)
-let auth
-let db
-let storage
+// Detect browser (web) runtime for analytics
+const isBrowser = typeof window !== 'undefined' && typeof window.document !== 'undefined'
 
-if (typeof window !== 'undefined') {
-  try {
-    auth = getAuth(app)
-    db = getFirestore(app)
-    storage = getStorage(app)
-  } catch (e) {
-    // console.warn('Firebase services error', e)
+let auth = null
+let db = null
+let storage = null
+let analytics = null
+
+try {
+  auth = getAuth(app)
+  db = getFirestore(app)
+  storage = getStorage(app)
+  if (isBrowser) {
+    try {
+      analytics = getAnalytics(app)
+    } catch (e) {
+      // analytics may fail if environment not supported
+    }
   }
+} catch (e) {
+  // initialization error
 }
 
-export { app, auth, db, storage }
+export { app, auth, db, storage, analytics }
